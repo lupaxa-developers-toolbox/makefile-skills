@@ -38,13 +38,13 @@ EOF
 chmod +x "$BIN/cargo"
 
 found="$(CARGO="$BIN/cargo" "$ROOT/skills/rust/workspace-roots" "$TREE")"
-printf '%s\n' "$found" | grep -qx "$TREE"
-printf '%s\n' "$found" | grep -qx "$TREE/tools/b"
-if printf '%s\n' "$found" | grep -q '/crates/a'; then
+grep -qx "$TREE" <<< "$found"
+grep -qx "$TREE/tools/b" <<< "$found"
+if grep -q '/crates/a' <<< "$found"; then
     echo "FAIL: workspace member was listed as its own root" >&2
     exit 1
 fi
-if printf '%s\n' "$found" | grep -q '/vendor/'; then
+if grep -q '/vendor/' <<< "$found"; then
     echo "FAIL: vendor crate was discovered" >&2
     exit 1
 fi

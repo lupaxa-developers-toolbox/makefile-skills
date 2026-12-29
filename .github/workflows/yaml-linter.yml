@@ -2,6 +2,8 @@ name: YAML Linter
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/yaml-linter.yml"
       - "**/*.yml"

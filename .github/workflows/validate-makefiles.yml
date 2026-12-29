@@ -2,6 +2,8 @@ name: Validate Makefiles
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/validate-makefiles.yml"
       - "Makefile"

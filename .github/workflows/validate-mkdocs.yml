@@ -2,6 +2,8 @@ name: Validate MkDocs
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/validate-mkdocs.yml"
       - ".markdownlint.yml"

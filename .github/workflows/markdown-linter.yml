@@ -2,6 +2,8 @@ name: Markdown Linter
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/markdown-linter.yml"
       - "**/*.md"

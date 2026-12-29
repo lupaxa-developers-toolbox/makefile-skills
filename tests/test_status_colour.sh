@@ -22,7 +22,7 @@ make -C "$TMP/consumer" init MAKEFILES_REPO="$BARE" MAKEFILES_TRANSPORT=https
 out="$(NO_COLOR=1 make -C "$TMP/consumer" status 2>&1)"
 assert_contains "$out" "Project:"
 assert_contains "$out" "[OK]"
-if printf '%s' "$out" | grep -q $'\033'; then
+if grep -q $'\033' <<< "$out"; then
   echo "ASSERT: NO_COLOR=1 status must not contain ESC" >&2
   exit 1
 fi
@@ -30,7 +30,7 @@ fi
 # With FORCE_COLOR, status must contain ESC even when not a TTY
 out="$(FORCE_COLOR=1 make -C "$TMP/consumer" status 2>&1)"
 assert_contains "$out" "[OK]"
-if ! printf '%s' "$out" | grep -q $'\033'; then
+if ! grep -q $'\033' <<< "$out"; then
   echo "ASSERT: FORCE_COLOR=1 status must contain ESC" >&2
   exit 1
 fi
@@ -39,14 +39,14 @@ assert_contains "$out" $'\033[32m'   # green OK
 
 # False-like FORCE_COLOR must not enable colour
 out="$(FORCE_COLOR=0 make -C "$TMP/consumer" status 2>&1)"
-if printf '%s' "$out" | grep -q $'\033'; then
+if grep -q $'\033' <<< "$out"; then
   echo "ASSERT: FORCE_COLOR=0 status must not contain ESC" >&2
   exit 1
 fi
 
 # NO_COLOR wins over FORCE_COLOR
 out="$(NO_COLOR=1 FORCE_COLOR=1 make -C "$TMP/consumer" status 2>&1)"
-if printf '%s' "$out" | grep -q $'\033'; then
+if grep -q $'\033' <<< "$out"; then
   echo "ASSERT: NO_COLOR must win over FORCE_COLOR" >&2
   exit 1
 fi
@@ -79,7 +79,7 @@ assert_contains "$out" $'\033[96m'
 assert_contains "$out" $'\033[32m'
 out="$(NO_COLOR=1 make -C "$TMP/consumer" help 2>&1)"
 assert_contains "$out" "Lifecycle:"
-if printf '%s' "$out" | grep -q $'\033'; then
+if grep -q $'\033' <<< "$out"; then
   echo "ASSERT: NO_COLOR=1 help must not contain ESC" >&2
   exit 1
 fi

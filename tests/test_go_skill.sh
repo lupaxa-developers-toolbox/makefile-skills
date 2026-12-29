@@ -17,13 +17,13 @@ printf 'module hidden\n' >"$TREE/.git/go.mod"
 printf 'module hidden\n' >"$TREE/.makefiles/go.mod"
 
 found="$("$ROOT/skills/go/module-dirs" "$TREE")"
-printf '%s\n' "$found" | grep -qx "$TREE"
-printf '%s\n' "$found" | grep -qx "$TREE/nested"
-if printf '%s\n' "$found" | grep -q '/vendor/'; then
+grep -qx "$TREE" <<< "$found"
+grep -qx "$TREE/nested" <<< "$found"
+if grep -q '/vendor/' <<< "$found"; then
     echo "FAIL: vendor module was discovered" >&2
     exit 1
 fi
-if printf '%s\n' "$found" | grep -q '/.git'; then
+if grep -q '/.git' <<< "$found"; then
     echo "FAIL: .git module was discovered" >&2
     exit 1
 fi

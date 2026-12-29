@@ -2,6 +2,8 @@ name: GitHub Actions Security
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/*.yml"
       - ".github/workflows/*.yaml"

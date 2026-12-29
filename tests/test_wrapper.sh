@@ -81,8 +81,8 @@ test ! -e "$CONSUMER/.makefiles/tests"
 test ! -e "$CONSUMER/.makefiles/mkdocs.yml"
 # Top-level of .makefiles must be skills + templates only (.git is hidden / excluded)
 top_level="$(find "$CONSUMER/.makefiles" -mindepth 1 -maxdepth 1 ! -name .git | sort)"
-printf '%s\n' "$top_level" | grep -q '/skills$'
-printf '%s\n' "$top_level" | grep -q '/templates$'
+grep -q '/skills$' <<< "$top_level"
+grep -q '/templates$' <<< "$top_level"
 test ! -e "$CONSUMER/.makefiles/mkdocs"
 test ! -e "$CONSUMER/.makefiles/examples"
 test ! -e "$CONSUMER/.makefiles/tests"

@@ -2,6 +2,8 @@ name: Shell Script Linter
 
 on:
   push:
+    branches:
+      - "**"
     paths:
       - ".github/workflows/shell-script-linter.yml"
       - "**/*.sh"
