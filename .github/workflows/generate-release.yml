@@ -4,14 +4,12 @@ name: Generate Release
 #   stable X.Y.Z  → this workflow (published release)
 #   X.Y.Z-rcN     → generate-test-release.yml (prerelease)
 #   X.Y.Z-devN    → no release workflow
-#   X.Y.Z-draftN  → generate-draft-release.yml (GitHub draft; not from Make)
 
 on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - '!v[0-9]+.[0-9]+.[0-9]+-dev[0-9]+'
-      - '!v[0-9]+.[0-9]+.[0-9]+-draft[0-9]+'
       - '!v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+'
 
 concurrency:

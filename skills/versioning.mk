@@ -91,7 +91,7 @@ define mf_help_cont
 endef
 
 .PHONY: bump-patch bump-minor bump-major bump-patch-dev bump-minor-dev bump-major-dev bump-dev \
-	bump-patch-rc bump-minor-rc bump-major-rc bump-rc release bump-final draft-tag \
+	bump-patch-rc bump-minor-rc bump-major-rc bump-rc release bump-final \
 	doctor doctor-versioning help-versioning show-version-flow status version
 
 # Status is always-on (printed before Versioning) so it appears even when the
@@ -118,9 +118,6 @@ help-versioning:
 	$(call mf_help_line,release,Publish -rcN as stable)
 	$(call mf_help_line,bump-final,Alias of release)
 	$(call mf_help_line,doctor-versioning,Check versioning config and tools)
-	@echo
-	$(call mf_help_header,GitHub packaging (does not change current_version):)
-	$(call mf_help_line,draft-tag,Create next vX.Y.Z-draftN tag at HEAD for draft releases)
 	@echo
 
 # Top-level doctor lives in skills so `make doctor` works after init/update
@@ -517,31 +514,6 @@ release bump-final:
 	esac; \
 	mf_msg_ok "Release version: $$current -> $$new_version"; \
 	$(BUMP) bump version --new-version "$$new_version"
-
-# Create vX.Y.Z-draftN at HEAD for generate-draft-release.yml. Does not modify
-# .bumpversion.toml. Base is stripped of -devN/-rcN; override with DRAFT_BASE=X.Y.Z.
-draft-tag:
-	@$(require_version)
-	@$(mf_color_prelude) \
-	mf_color_init; \
-	command -v git >/dev/null 2>&1 || { mf_msg_err "ERROR: git is required for draft-tag"; exit 2; }; \
-	git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { \
-		mf_msg_err "ERROR: draft-tag must run inside a Git work tree"; exit 2; \
-	}; \
-	current="$(PROJECT_VERSION)"; \
-	if [ -n "$(DRAFT_BASE)" ]; then base="$(DRAFT_BASE)"; else base="$${current%%-*}"; fi; \
-	echo "$$base" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { \
-		mf_msg_err "ERROR: draft base must be X.Y.Z (got: $$base)"; exit 2; \
-	}; \
-	n=1; \
-	while git rev-parse -q --verify "refs/tags/v$$base-draft$$n" >/dev/null 2>&1; do \
-		n=$$((n + 1)); \
-	done; \
-	tag="v$$base-draft$$n"; \
-	git tag -a "$$tag" -m "Draft release $$base-draft$$n"; \
-	mf_msg_ok "Created annotated tag $$tag at $$(git rev-parse --short HEAD)"; \
-	echo "Push with: git push origin $$tag"; \
-	echo "(.bumpversion.toml unchanged: $$current)"
 
 show-version-flow:
 	@$(require_version)

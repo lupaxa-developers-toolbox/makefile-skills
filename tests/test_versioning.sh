@@ -187,10 +187,8 @@ out="$(make -C "$CONSUMER" status)"
 assert_not_contains "$out" "bump-major-rc"
 assert_contains "$out" "No matching channel"
 
-# draft-tag: packaging helper outside the version flow
 out="$(make -C "$CONSUMER" help-versioning)"
-assert_contains "$out" "draft-tag"
-assert_contains "$out" "GitHub packaging"
+assert_not_contains "$out" "draft-tag"
 
 git -C "$CONSUMER" init -q
 git -C "$CONSUMER" config user.email "test@example.com"
@@ -200,23 +198,7 @@ git -C "$CONSUMER" config tag.gpgSign false
 git -C "$CONSUMER" add -A
 git -C "$CONSUMER" commit -qm "init"
 
-set_version "1.2.4-rc1"
-before="$(sed -n 's/^current_version = "\([^"]*\)"/\1/p' "$CONSUMER/.bumpversion.toml")"
-out="$(make -C "$CONSUMER" draft-tag)"
-assert_contains "$out" "v1.2.4-draft1"
-assert_contains "$out" "unchanged: 1.2.4-rc1"
-after="$(sed -n 's/^current_version = "\([^"]*\)"/\1/p' "$CONSUMER/.bumpversion.toml")"
-test "$before" = "$after"
-git -C "$CONSUMER" rev-parse -q --verify refs/tags/v1.2.4-draft1 >/dev/null
-
-out="$(make -C "$CONSUMER" draft-tag)"
-assert_contains "$out" "v1.2.4-draft2"
-git -C "$CONSUMER" rev-parse -q --verify refs/tags/v1.2.4-draft2 >/dev/null
-
-out="$(make -C "$CONSUMER" draft-tag DRAFT_BASE=9.9.9)"
-assert_contains "$out" "v9.9.9-draft1"
-
-# Preflight: last stable tag must match current_version. Draft tags do not count.
+# Preflight: last stable tag must match current_version.
 set_version "1.2.3"
 run_bump bump-patch
 assert_version "1.2.4"

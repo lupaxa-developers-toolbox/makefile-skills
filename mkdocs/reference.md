@@ -86,7 +86,6 @@ These are not in `makefiles.config`:
 | `make bump-major-rc`     | Start major `-rc1` from stable or `-devN`, or bump `-rcN`                       |
 | `make release`           | Promote `-rcN` → stable                                                         |
 | `make bump-final`        | Alias of `release`                                                              |
-| `make draft-tag`         | Create next `vX.Y.Z-draftN` git tag at HEAD (does not change `current_version`) |
 | `make doctor-versioning` | Check version file, bump tool, git work tree                                    |
 
 </div>
@@ -95,12 +94,11 @@ These are not in `makefiles.config`:
 
 <div class="lupaxa-table lupaxa-table--vars" markdown="1">
 
-| Variable       | Default                                         |
-| -------------- | ----------------------------------------------- |
-| `VERSION_FILE` | `.bumpversion.toml`                             |
-| `BUMP`         | `bump-my-version`                               |
-| `PROJECT_NAME` | directory name                                  |
-| `DRAFT_BASE`   | *(optional)* — `X.Y.Z` override for `draft-tag` |
+| Variable       | Default             |
+| -------------- | ------------------- |
+| `VERSION_FILE` | `.bumpversion.toml` |
+| `BUMP`         | `bump-my-version`   |
+| `PROJECT_NAME` | directory name      |
 
 </div>
 

@@ -133,9 +133,7 @@ overrides still win.
 `-dev` / `-rc` pre-releases (`make bump-dev`, `make bump-rc`, `make release`,
 and channel-specific `bump-*-dev` / `bump-*-rc`). You can jump straight to
 `-rc1` from stable; `-dev` is not required. `-devN` does not create a GitHub
-release; `-rcN` tags feed the test/prerelease workflow. For GitHub **draft**
-releases (attach assets before publish), use `make draft-tag` — it only
-creates a `vX.Y.Z-draftN` git tag and does not change `current_version`.
+release; `-rcN` tags feed the test/prerelease workflow.
 See `make help` or `make show-version-flow` for version next steps.
 
 Enable `python` for prefixed commands such as `make python-lint`,

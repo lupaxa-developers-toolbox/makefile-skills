@@ -24,8 +24,8 @@ stage, Git, enabled skills) and does not fail on missing tools.
 `make help` (and the default `make` target) colours section headers in cyan
 on interactive terminals. Status and doctor also use colour: green `[OK]`,
 yellow `[WARN]`, red missing/error tags, and cyan section headings.
-`make version` / `make show-version-flow` use cyan labels; bump/release/
-draft-tag success lines are green and `ERROR:` messages are red. Colour is
+`make version` / `make show-version-flow` use cyan labels; bump/release
+success lines are green and `ERROR:` messages are red. Colour is
 skipped when output is not a TTY. Set `NO_COLOR=1` to force plain text, or
 set `FORCE_COLOR` to a truthy value such as `1` to force colour (for example
 when piping); `0`, `false`, and `no` do not force it. `NO_COLOR` wins if both
@@ -80,7 +80,7 @@ make bump-major    # 1.2.3 → 2.0.0
 ```
 
 When `current_version` is stable, the last stable git tag (`vX.Y.Z` only;
-`-dev`, `-rc`, and `-draft` tags are ignored) must match it. Hand-made tags
+`-dev` and `-rc` tags are ignored) must match it. Hand-made tags
 ahead of the file abort the bump. Set `current_version` to that tag, or
 delete the extra tag, then retry. Repos with no stable tag yet are fine.
 
@@ -101,13 +101,6 @@ only the matching channel may continue (strict channel).
 
 `-devN` versions are for local / in-repo WIP. They do **not** trigger a GitHub
 release workflow (unlike `-rcN` → test/prerelease release).
-
-### Draft GitHub Tags (Outside the Version Flow)
-
-`make draft-tag` creates the next `vX.Y.Z-draftN` annotated tag at `HEAD`
-without changing `.bumpversion.toml`. That tag triggers
-`generate-draft-release.yml`. Override the base with `DRAFT_BASE=1.2.4` if
-needed. Push the tag yourself (`git push origin vX.Y.Z-draftN`).
 
 See valid next **version** steps for the current stage:
 
